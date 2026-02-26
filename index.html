@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dapurKELUARGA - Menu/Masakan Rumahan Keluarga</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Arial Rounded MT Bold', Comic Sans MS, sans-serif; 
+            line-height: 1.6; overflow-x: hidden;
+        }
+
+        /* HEADER dengan Background Foto */
+        header {
+            min-height: 100vh;
+            background: linear-gradient(rgba(255,107,53,0.8), rgba(255,107,53,0.6)), 
+                        url('hero-bg.jpg') center/cover no-repeat;
+            fallback: linear-gradient(135deg, #FF6B35 0%, #F7931E 50%, #FFD23F 100%);
+            position: relative; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            color: white; overflow: hidden;
+        }
+        .logo { 
+            font-size: 3.5rem; font-weight: 900; text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            z-index: 2; position: relative; margin-bottom: 20px;
+        }
+        header h1 { font-size: 4rem; margin: 20px 0; z-index: 2; position: relative; }
+        header p { font-size: 1.4rem; margin-bottom: 30px; max-width: 600px; z-index: 2; }
+        .cta-hero {
+            background: linear-gradient(45deg, #FF4757, #FF6B35); color: white; border: none; 
+            padding: 18px 40px; font-size: 1.3rem; border-radius: 50px; cursor: pointer;
+            z-index: 2; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4); text-transform: uppercase;
+        }
+        .cta-hero:hover { transform: translateY(-8px) scale(1.05); box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
+
+        /* NAV */
+        nav { background: rgba(255,107,53,0.95); backdrop-filter: blur(20px); padding: 15px 0; position: sticky; top: 0; z-index: 100; }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 40px; }
+        nav a { color: white; text-decoration: none; font-weight: 600; padding: 10px 20px; 
+                border-radius: 25px; transition: all 0.3s; text-transform: uppercase; }
+        nav a:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+        /* WARUNG SECTION - Foto Warung Utama */
+        .warung-section {
+            padding: 80px 20px; background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+            text-align: center;
+        }
+        .warung-foto {
+            max-width: 1000px; margin: 0 auto 40px;
+            border-radius: 25px; box-shadow: 0 20px 60px rgba(255,107,53,0.3);
+        }
+        .warung-foto img {
+            width: 100%; height: auto; border-radius: 25px; transition: all 0.5s ease;
+        }
+        .warung-foto:hover img { transform: scale(1.02); box-shadow: 0 30px 80px rgba(0,0,0,0.3); }
+
+        /* SECTIONS */
+        section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 2.8rem; color: #FF6B35; margin-bottom: 40px; text-align: center; }
+
+        /* GALERI MENU - Grid Foto Menu */
+        .galeri-menu {
+            background: linear-gradient(135deg, #FFF3CD 0%, #FFEAA7 100%);
+        }
+        .cards-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px; margin-top: 50px;
+        }
+        .menu-card {
+            background: white; padding: 0; border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(255,107,53,0.15); transition: all 0.4s ease;
+            overflow: hidden; position: relative;
+        }
+        .menu-card img {
+            width: 100%; height: 250px; object-fit: cover; transition: all 0.5s ease;
+        }
+        .menu-card:hover img { transform: scale(1.1); filter: brightness(1.1); }
+        .menu-info {
+            padding: 25px; text-align: center; background: linear-gradient(145deg, #FFF8E1, white);
+        }
+        .menu-card h3 { color: #FF6B35; font-size: 1.6rem; margin-bottom: 10px; }
+        .harga { font-size: 1.3rem; font-weight: bold; color: #FF6B35; margin-bottom: 15px; }
+        .btn {
+            display: inline-block; padding: 12px 25px; background: linear-gradient(45deg, #FF6B35, #F7931E);
+            color: white; text-decoration: none; border-radius: 25px; font-weight: 600;
+            transition: all 0.3s; box-shadow: 0 5px 15px rgba(255,107,53,0.4);
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255,107,53,0.5); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo { font-size: 2.5rem; }
+            header h1 { font-size: 2.5rem; }
+            nav ul { flex-direction: column; gap: 10px; }
+            .cards-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🍲 dapurKELUARGA</div>
+    <h1>Menu/Masakan Rumahan Keluarga</h1>
+    <p>Masakan khas Sulawesi Selatan • Pesan harian/mingguan • Mulai Rp15.000/porsi</p>
+    <button class="cta-hero" onclick="location.href='https://wa.me/6289509447235?text=Saya%20mau%20pesan%20makanan'">Pesan via WhatsApp</button>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#warung">Warung Kami</a></li>
+        <li><a href="#menu">Galeri Menu</a></li>
+        <li><a href="#paket">Paket Catering</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+    </ul>
+</nav>
+
+<!-- WARUNG KAMI - Foto Utama -->
+<section id="warung" class="warung-section">
+    <h2>🍽️ Warung dapurKELUARGA</h2>
+    <div class="warung-foto">
+        <img src="warung.jpg" alt="Foto Warung dapurKELUARGA " loading="lazy">
+    </div>
+    <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+        Menu/Masakan rumahan . Buka setiap hari jam 09.00-16.00. 
+    </p>
+</section>
+
+<!-- GALERI MENU -->
+<section id="menu" class="galeri-menu">
+    <h2>📸 Menu Favorit </h2>
+    <div class="cards-grid">
+        <div class="menu-card">
+            <img src="menu1.jpg" alt="Menu Harian" loading="lazy">
+            <div class="menu-info">
+                <h3>Masakan Rumahan</h3>
+                <div class="harga">Rp15.000</div>
+                <a href="https://wa.me/6289509447235" class="btn">Pesan</a>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="menu2.jpg" alt="Selasa/Kamis" loading="lazy">
+            <div class="menu-info">
+                <h3>Mie Kuah/Goreng-Mie Hokkian</h3>
+                <div class="harga">Rp20.000</div>
+                <a href="https://wa.me/6289509447235" class="btn">Pesan</a>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="menu3.jpg" alt="Khusus Jumat" loading="lazy">
+            <div class="menu-info">
+                <h3>Soto Banjar/Nasi Bakar</h3>
+                <div class="harga">Rp15.000</div>
+                <a href="https://wa.me/6289509447235" class="btn">Pesan</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PAKET PESANAN -->
+<section id="paket">
+    <h2>Paket Menu Harian</h2>
+    <p style="text-align: center; font-size: 1.2rem; margin-bottom: 50px;">
+        Nasi Kotak Komplit. Antar gratis area Kota Takalar (min 10 porsi)
+    </p>
+    <div class="cards-grid">
+        <div class="card">
+            <h3>📦 Paket 1</h3>
+            <p>Nasi Kotak dK. <strong>Rp15.000/porsi/pilih menu</strong></p>
+        </div>
+        <div class="card">
+            <h3>📦 Paket 2</h3>
+            <p>Nasi Kotak dK Komplit. <strong>Rp20.000/porsi/pilih menu</strong></p>
+        </div>
+        <div class="card">
+            <h3>📦 Paket 3</h3>
+            <p>Nasi Kotak dK Komplitplus. <strong>Rp25.000/porsi/pilih menu</strong></p>
+        </div>
+        <div class="card">
+            <h3>📦 Paket 3</h3>
+            <p>Serba Mie Kuah-Goreng-Hokkian. <strong>Rp20.000/porsi</strong></p>
+        </div>
+    </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" style="background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);">
+    <h2>📞 Hubungi Kami</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; text-align: center;">
+        <div><p style="font-size: 3rem;">📍</p><p>Takalar, Sulawesi Selatan</p></div>
+        <div><p style="font-size: 3rem;">📱</p><p><strong>6289509447235</strong></p></div>
+        <div><p style="font-size: 3rem;">✉️</p><p>dapurkeluarga.btg@gmail.com</p></div>
+    </div>
+</section>
+
+<footer style="background: linear-gradient(135deg, #FF6B35, #D63031); color: white; text-align: center; padding: 40px 20px;">
+    <p>© 2026 dapurKELUARGA  | <a href="https://wa.me/6289509447235" style="color:#FFD23F;">WhatsApp Order</a></p>
+</footer>
+
+</body>
+</html>
